@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سیستەمی راوێژی موختار و ئەنجومەن - فرە گوند</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --primary: #1e40af;
+      --primary-hover: #1d4ed8;
+      --primary-light: #eff6ff;
+      --success: #15803d;
+      --success-light: #f0fdf4;
+      --purple: #6b21a8;
+      --purple-light: #faf5ff;
+      --danger: #dc2626;
+      --danger-light: #fef2f2;
+      --amber: #b45309;
+      --amber-light: #fffbeb;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Noto Sans Arabic', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .app-header {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: #fff;
+      padding: 22px 26px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .app-header h1 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .app-header p {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: #166534; }
+    .btn-light { background: #fff; color: var(--text); border-color: var(--border); }
+    .btn-light:hover { background: #f8fafc; }
+    .btn-danger { background: var(--danger-light); color: var(--danger); border-color: #fecaca; }
+    .btn-danger:hover { background: #fee2e2; }
+    .btn-sm { padding: 5px 9px; font-size: 0.8rem; border-radius: 6px; }
+
+    /* Village Tabs */
+    .village-bar {
+      background: var(--card);
+      padding: 12px 16px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .village-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .village-tab {
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .village-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      padding: 16px 18px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--primary);
+    }
+
+    .stat-card.green { border-right-color: var(--success); }
+    .stat-card.purple { border-right-color: var(--purple); }
+    .stat-card.amber { border-right-color: var(--amber); }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin-top: 4px;
+      color: var(--text);
+    }
+
+    /* Section Cards */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 22px;
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 16px 20px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .card-title h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .card-title p {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .toolbar {
+      padding: 12px 20px;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      background: #fff;
+    }
+
+    .input, .select {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+    }
+
+    .input:focus, .select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.12);
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 980px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 10px;
+      text-align: right;
+      font-size: 0.87rem;
+      vertical-align: middle;
+    }
+
+    thead th {
+      font-weight: 800;
+      text-align: center;
+    }
+
+    th.group-council {
+      background: #dbeafe;
+      color: #1e3a8a;
+      font-size: 0.94rem;
+    }
+
+    th.group-selected {
+      background: #dcfce7;
+      color: #14532d;
+      font-size: 0.94rem;
+    }
+
+    th.group-general {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    th.sub-council {
+      background: #eff6ff;
+      color: #1e40af;
+    }
+
+    th.sub-selected {
+      background: #f0fdf4;
+      color: #15803d;
+    }
+
+    td.cell-council {
+      background: #f8fbff;
+    }
+
+    td.cell-selected {
+      background: #f7fef9;
+    }
+
+    .text-center { text-align: center; }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-council {
+      background: #dcfce7;
+      color: #15803d;
+      border: 1px solid #86efac;
+    }
+
+    .badge-village {
+      background: #dbeafe;
+      color: #1d4ed8;
+      border: 1px solid #93c5fd;
+    }
+
+    .badge-both {
+      background: #f3e8ff;
+      color: #7e22ce;
+      border: 1px solid #d8b4fe;
+    }
+
+    .badge-type {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+
+    .empty-cell {
+      color: #94a3b8;
+      text-align: center;
+      font-size: 0.82rem;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 520px;
+      border-radius: 14px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 14px 18px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h3 { font-size: 1.05rem; font-weight: 800; }
+
+    .modal-body {
+      padding: 18px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .modal-footer {
+      padding: 12px 18px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    /* Print Styling */
+    .print-only { display: none; }
+
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 10mm;
+      }
+
+      body {
+        background: #fff;
+        padding: 0;
+        color: #000;
+      }
+
+      .no-print,
+      .app-header,
+      .village-bar,
+      .stats-grid,
+      .toolbar,
+      .action-col {
+        display: none !important;
+      }
+
+      .card {
+        border: none;
+        box-shadow: none;
+        margin: 0;
+      }
+
+      .card-header {
+        background: none;
+        border-bottom: 2px solid #000;
+        padding: 0 0 10px 0;
+        margin-bottom: 12px;
+      }
+
+      .print-only {
+        display: block;
+      }
+
+      .print-title {
+        text-align: center;
+        margin-bottom: 12px;
+      }
+
+      .print-title h2 {
+        font-size: 1.25rem;
+        font-weight: 800;
+      }
+
+      .print-title p {
+        font-size: 0.9rem;
+        color: #334155;
+      }
+
+      body.print-village #masterSection {
+        display: none !important;
+      }
+
+      body.print-master #villageSection {
+        display: none !important;
+      }
+
+      table {
+        min-width: 100%;
+      }
+
+      th, td {
+        border: 1px solid #000 !important;
+        font-size: 0.8rem;
+        padding: 6px 7px;
+      }
+
+      td.cell-council, td.cell-selected {
+        background: #fff !important;
+      }
+
+      th.group-council, th.group-selected, th.sub-council, th.sub-selected, th.group-general {
+        background: #f1f5f9 !important;
+        color: #000 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .badge {
+        border: 1px solid #334155 !important;
+        background: #fff !important;
+        color: #000 !important;
+      }
+
+      .signature-grid {
+        margin-top: 24px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+        gap: 18px;
+        text-align: center;
+        page-break-inside: avoid;
+      }
+
+      .sig-box {
+        border-top: 1px dashed #000;
+        padding-top: 6px;
+        margin-top: 32px;
+        font-size: 0.82rem;
+        font-weight: 700;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- App Header -->
+    <header class="app-header no-print">
+      <div>
+        <h1>سیستەمی راوێژی موختار و ئەنجومەنی گوندەکان</h1>
+        <p>خشتەی یەکگرتوو بۆ هەر گوندێک (موختار و ئەنجومەن + کەسانی دیاریکراو) لەگەڵ خشتەی گشتی هەموو گوندەکان</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-light" onclick="exportJSON()">هەناردەکردنی یەدەگ (JSON)</button>
+        <label class="btn btn-light" style="cursor:pointer;">
+          هاوردەکردن (JSON)
+          <input type="file" id="importInput" accept=".json" style="display:none;" onchange="importJSON(event)">
+        </label>
+        <button class="btn btn-success" onclick="printVillage()">چاپکردنی کۆنووسی ئەم گوندە (A4)</button>
+      </div>
+    </header>
+
+    <!-- Village Selector Bar -->
+    <div class="village-bar no-print">
+      <div class="village-tabs" id="villageTabs"></div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <button class="btn btn-primary btn-sm" onclick="openVillageModal()">+ زیادکردنی گوندی نوێ</button>
+        <button class="btn btn-light btn-sm" onclick="renameActiveVillage()">گۆڕینی ناوی گوند</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteActiveVillage()">سڕینەوەی گوند</button>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid no-print">
+      <div class="stat-card">
+        <div class="stat-label">موختار و ئەندامانی ئەنجومەن (ئەم گوندە)</div>
+        <div class="stat-value" id="statCouncil">٠</div>
+      </div>
+      <div class="stat-card green">
+        <div class="stat-label">هەڵبژێردراوانی ئەم گوندە</div>
+        <div class="stat-value" id="statSelected">٠</div>
+      </div>
+      <div class="stat-card purple">
+        <div class="stat-label">کۆی گشتی گوندەکان</div>
+        <div class="stat-value" id="statVillages">٠</div>
+      </div>
+      <div class="stat-card amber">
+        <div class="stat-label">کۆی گشتی دیاریکراوان (هەموو گوندەکان)</div>
+        <div class="stat-value" id="statAllSelected">٠</div>
+      </div>
+    </div>
+
+    <!-- Unified Village Table Section -->
+    <section class="card" id="villageSection">
+      <div class="print-only print-title">
+        <h2 id="printVillageTitle">کۆنووسی فەرمی موختار و ئەنجومەن</h2>
+        <p id="printVillageMeta"></p>
+      </div>
+
+      <div class="card-header no-print">
+        <div class="card-title">
+          <h2 id="activeVillageHeading">خشتەی یەکگرتوو</h2>
+          <p>لای ڕاست: موختار و ئەندامانی ئەنجومەن | لای چەپ: ئەو کەسانەی دیاری کراون</p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button class="btn btn-primary" onclick="openCouncilModal()">+ زیادکردنی موختار / ئەندام</button>
+          <button class="btn btn-success" onclick="openSelectedModal()">+ زیادکردنی کەسی دیاریکراو</button>
+        </div>
+      </div>
+
+      <div class="toolbar no-print">
+        <input type="text" class="input" id="villageSearch" placeholder="گەڕان بە ناو، مۆبایل، یان تێبینی..." oninput="renderVillageTable()" style="min-width:230px;">
+        <select class="select" id="villageTypeFilter" onchange="renderVillageTable()">
+          <option value="all">هەموو جۆرەکانی هاوکاری</option>
+          <option value="دامەزراندن">دامەزراندن</option>
+          <option value="هاوکاری خێزانی">هاوکاری خێزانی</option>
+          <option value="هاوکاری تەندروستی">هاوکاری تەندروستی</option>
+          <option value="نیشتەجێبوون">نیشتەجێبوون</option>
+          <option value="خوێندن">خوێندن</option>
+          <option value="گشتی">گشتی</option>
+        </select>
+        <select class="select" id="villageSourceFilter" onchange="renderVillageTable()">
+          <option value="all">هەموو سەرچاوەکانی هەڵبژاردن</option>
+          <option value="council">لە لایەن موختار و ئەنجومەن</option>
+          <option value="village">لە لایەن خەڵکی گوندەکە</option>
+          <option value="both">لە لایەن گوند و ئەنجومەن پێکەوە</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th rowspan="2" class="group-general" style="width:45px;">ژ</th>
+              <th colspan="4" class="group-council">دەستەی هەڵبژێر (موختار و ئەنجومەنی گوند)</th>
+              <th colspan="6" class="group-selected">کەسانی دیاریکراو و هەڵبژێردراو</th>
+              <th rowspan="2" class="group-general print-only" style="width:110px;">واژۆ</th>
+            </tr>
+            <tr>
+              <th class="sub-council">ناوی موختار / ئەندام</th>
+              <th class="sub-council">پۆست</th>
+              <th class="sub-council">مۆبایل</th>
+              <th class="sub-council action-col">کردار</th>
+              <th class="sub-selected">ناوی کەسی دیاریکراو</th>
+              <th class="sub-selected">جۆری هاوکاری</th>
+              <th class="sub-selected">بەرواری هاوکاری</th>
+              <th class="sub-selected">مۆبایل</th>
+              <th class="sub-selected">لە لایەن کێ دیاری کراوە</th>
+              <th class="sub-selected action-col">کردار</th>
+            </tr>
+          </thead>
+          <tbody id="villageTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="print-only" style="padding: 10px 0;">
+        <div class="signature-grid" id="printSignatures"></div>
+      </div>
+    </section>
+
+    <!-- Master Summary Table Section -->
+    <section class="card" id="masterSection">
+      <div class="print-only print-title">
+        <h2>خشتەی گشتی و کۆکراوەی سەرجەم کەسانی دیاریکراوی گوندەکان</h2>
+        <p id="printMasterMeta"></p>
+      </div>
+
+      <div class="card-header no-print">
+        <div class="card-title">
+          <h2>خشتەی گشتی هەموو کەسانی دیاریکراو (سەرجەم گوندەکان)</h2>
+          <p>تەواوی ئەو کەسانەی لە لایەن موختار و ئەنجومەنی گوندەکانەوە دیاری کراون لەگەڵ جۆر و بەرواری هاوکاری</p>
+        </div>
+        <button class="btn btn-success" onclick="printMaster()">چاپکردنی خشتەی گشتی (A4)</button>
+      </div>
+
+      <div class="toolbar no-print">
+        <input type="text" class="input" id="masterSearch" placeholder="گەڕان لە هەموو گوندەکان..." oninput="renderMasterTable()" style="min-width:230px;">
+        <select class="select" id="masterVillageFilter" onchange="renderMasterTable()">
+          <option value="all">هەموو گوندەکان</option>
+        </select>
+        <select class="select" id="masterTypeFilter" onchange="renderMasterTable()">
+          <option value="all">هەموو جۆرەکانی هاوکاری</option>
+          <option value="دامەزراندن">دامەزراندن</option>
+          <option value="هاوکاری خێزانی">هاوکاری خێزانی</option>
+          <option value="هاوکاری تەندروستی">هاوکاری تەندروستی</option>
+          <option value="نیشتەجێبوون">نیشتەجێبوون</option>
+          <option value="خوێندن">خوێندن</option>
+          <option value="گشتی">گشتی</option>
+        </select>
+        <span style="margin-right:auto; font-size:0.86rem; font-weight:700; color:var(--muted);">
+          کۆی دەرکەوتوو: <span id="masterCount">٠</span> کەس
+        </span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="group-general" style="width:45px;">ژ</th>
+              <th class="group-council">ناوی گوند</th>
+              <th class="group-selected">ناوی کەسی دیاریکراو</th>
+              <th class="group-selected">جۆری هاوکاری / دامەزراندن</th>
+              <th class="group-selected">بەرواری هاوکاری</th>
+              <th class="group-selected">ژمارەی مۆبایل</th>
+              <th class="group-selected">لە لایەن کێ دیاری کراوە</th>
+              <th class="group-general">تێبینی</th>
+            </tr>
+          </thead>
+          <tbody id="masterTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- Village Modal -->
+  <div class="modal-backdrop" id="villageModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>زیادکردنی گوندی نوێ</h3>
+        <button class="btn btn-light btn-sm" onclick="closeModal('villageModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>ناوی گوند</label>
+          <input type="text" class="input" id="newVillageName" placeholder="نموونە: گوندی بەردەڕەش">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-light" onclick="closeModal('villageModal')">پاشگەزبوونەوە</button>
+        <button class="btn btn-primary" onclick="saveVillage()">زیادکردن</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Council Member Modal -->
+  <div class="modal-backdrop" id="councilModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="councilModalTitle">زیادکردنی موختار / ئەندامی ئەنجومەن</h3>
+        <button class="btn btn-light btn-sm" onclick="closeModal('councilModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="councilEditId">
+        <div class="form-group">
+          <label>ناوی تەواو</label>
+          <input type="text" class="input" id="councilName" placeholder="ناوی سیانی">
+        </div>
+        <div class="form-group">
+          <label>پۆست</label>
+          <select class="select" id="councilRole">
+            <option value="موختاری گوند">موختاری گوند</option>
+            <option value="جێگری موختار">جێگری موختار</option>
+            <option value="ئەندامی ئەنجومەن">ئەندامی ئەنجومەن</option>
+            <option value="سکرتێری ئەنجومەن">سکرتێری ئەنجومەن</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>ژمارەی مۆبایل</label>
+          <input type="text" class="input" id="councilPhone" placeholder="0750xxxxxxx">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-light" onclick="closeModal('councilModal')">پاشگەزبوونەوە</button>
+        <button class="btn btn-primary" onclick="saveCouncil()">پاشەکەوتکردن</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Selected Person Modal -->
+  <div class="modal-backdrop" id="selectedModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="selectedModalTitle">زیادکردنی کەسی دیاریکراو</h3>
+        <button class="btn btn-light btn-sm" onclick="closeModal('selectedModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="selectedEditId">
+        <div class="form-group">
+          <label>ناوی تەواو</label>
+          <input type="text" class="input" id="selectedName" placeholder="ناوی سیانی">
+        </div>
+        <div class="form-group">
+          <label>جۆری هاوکاری / دامەزراندن</label>
+          <select class="select" id="selectedType">
+            <option value="دامەزراندن">دامەزراندن</option>
+            <option value="هاوکاری خێزانی">هاوکاری خێزانی</option>
+            <option value="هاوکاری تەندروستی">هاوکاری تەندروستی</option>
+            <option value="نیشتەجێبوون">نیشتەجێبوون</option>
+            <option value="خوێندن">خوێندن</option>
+            <option value="گشتی">گشتی</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>بەرواری هاوکاری</label>
+          <input type="date" class="input" id="selectedDate">
+        </div>
+        <div class="form-group">
+          <label>ژمارەی مۆبایل</label>
+          <input type="text" class="input" id="selectedPhone" placeholder="0750xxxxxxx">
+        </div>
+        <div class="form-group">
+          <label>لە لایەن کێ دیاری کراوە؟</label>
+          <select class="select" id="selectedSource">
+            <option value="council">لە لایەن موختار و ئەنجومەنەوە هەڵبژێردراوە</option>
+            <option value="village">لە لایەن خەڵکی گوندەکەوە هەڵبژێردراوە</option>
+            <option value="both">لە لایەن گوند و ئەنجومەنەوە پێکەوە هەڵبژێردراوە</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>تێبینی</label>
+          <input type="text" class="input" id="selectedNote" placeholder="تێبینی پێویست (ئارەزوومەندانە)">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-light" onclick="closeModal('selectedModal')">پاشگەزبوونەوە</button>
+        <button class="btn btn-success" onclick="saveSelected()">پاشەکەوتکردن</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'mukhtar_council_villages_v3';
+
+    const defaultData = {
+      activeVillageId: 'v1',
+      villages: [
+        {
+          id: 'v1',
+          name: 'گوندی کانیاو',
+          council: [
+            { id: 'c1', name: 'شاکر علی صالح', role: 'موختاری گوند', phone: '0750 111 2233' },
+            { id: 'c2', name: 'شێرزاد عیسی صالح', role: 'جێگری موختار', phone: '0750 222 3344' },
+            { id: 'c3', name: 'فاطمە فرید شرف', role: 'ئەندامی ئەنجومەن', phone: '0750 333 4455' }
+          ],
+          selected: [
+            { id: 's1', name: 'کەریم مەحمود ئەحمەد', type: 'دامەزراندن', date: '2026-12-10', phone: '0750 444 5566', source: 'council', note: 'خاوەن بڕوانامە' },
+            { id: 's2', name: 'سۆزان قادر عەلی', type: 'هاوکاری خێزانی', date: '2026-12-12', phone: '0750 555 6677', source: 'village', note: 'خێزانی کەم دەرامەت' },
+            { id: 's3', name: 'هێمن جەلال حەسەن', type: 'هاوکاری تەندروستی', date: '2026-12-15', phone: '0750 666 7788', source: 'both', note: 'نەشتەرگەری بەپەلە' }
+          ]
+        },
+        {
+          id: 'v2',
+          name: 'گوندی سەرچاوە',
+          council: [
+            { id: 'c4', name: 'عومەر محەمەد رەشید', role: 'موختاری گوند', phone: '0750 777 8899' },
+            { id: 'c5', name: 'دڵشاد نوری تۆفیق', role: 'ئەندامی ئەنجومەن', phone: '0750 888 9900' }
+          ],
+          selected: [
+            { id: 's4', name: 'ئارام سەلام کەمال', type: 'نیشتەجێبوون', date: '2026-12-14', phone: '0750 999 0011', source: 'council', note: 'بێ خانوو' }
+          ]
+        }
+      ]
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultData);
+        const parsed = JSON.parse(raw);
+        if (!parsed.villages || !parsed.villages.length) return structuredClone(defaultData);
+        return parsed;
+      } catch {
+        return structuredClone(defaultData);
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function toEasternDigits(val) {
+      const map = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+      return String(val).replace(/\d/g, d => map[d]);
+    }
+
+    function getActiveVillage() {
+      return state.villages.find(v => v.id === state.activeVillageId) || state.villages[0];
+    }
+
+    function sourceBadge(source) {
+      if (source === 'village') {
+        return '<span class="badge badge-village">✓ لە لایەن گوندەکەوە هەڵبژێردراوە</span>';
+      }
+      if (source === 'both') {
+        return '<span class="badge badge-both">✓ لە لایەن گوند و ئەنجومەن پێکەوە</span>';
+      }
+      return '<span class="badge badge-council">✓ لە لایەن موختار و ئەنجومەن هەڵبژێردراوە</span>';
+    }
+
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderAll() {
+      renderVillageTabs();
+      renderStats();
+      renderVillageTable();
+      renderMasterFilter();
+      renderMasterTable();
+    }
+
+    function renderVillageTabs() {
+      const wrap = document.getElementById('villageTabs');
+      wrap.innerHTML = state.villages.map(v => `
+        <button class="village-tab ${v.id === state.activeVillageId ? 'active' : ''}" onclick="selectVillage('${v.id}')">
+          ${escapeHTML(v.name)}
+        </button>
+      `).join('');
+    }
+
+    function selectVillage(id) {
+      state.activeVillageId = id;
+      saveState();
+      renderAll();
+    }
+
+    function renderStats() {
+      const v = getActiveVillage();
+      const totalAllSelected = state.villages.reduce((acc, item) => acc + item.selected.length, 0);
+      document.getElementById('statCouncil').textContent = toEasternDigits(v.council.length);
+      document.getElementById('statSelected').textContent = toEasternDigits(v.selected.length);
+      document.getElementById('statVillages').textContent = toEasternDigits(state.villages.length);
+      document.getElementById('statAllSelected').textContent = toEasternDigits(totalAllSelected);
+      document.getElementById('activeVillageHeading').textContent = `خشتەی یەکگرتوو - ${v.name}`;
+    }
+
+    function renderVillageTable() {
+      const v = getActiveVillage();
+      const q = document.getElementById('villageSearch').value.trim().toLowerCase();
+      const typeF = document.getElementById('villageTypeFilter').value;
+      const sourceF = document.getElementById('villageSourceFilter').value;
+
+      const filteredSelected = v.selected.filter(p => {
+        const matchQ = !q ||
+          p.name.toLowerCase().includes(q) ||
+          (p.phone || '').toLowerCase().includes(q) ||
+          (p.note || '').toLowerCase().includes(q);
+        const matchT = typeF === 'all' || p.type === typeF;
+        const matchS = sourceF === 'all' || p.source === sourceF;
+        return matchQ && matchT && matchS;
+      });
+
+      const filteredCouncil = v.council.filter(c => {
+        if (!q) return true;
+        return c.name.toLowerCase().includes(q) || (c.phone || '').toLowerCase().includes(q) || (c.role || '').toLowerCase().includes(q);
+      });
+
+      const maxRows = Math.max(filteredCouncil.length, filteredSelected.length, 1);
+      const tbody = document.getElementById('villageTableBody');
+      let rows = '';
+
+      for (let i = 0; i < maxRows; i++) {
+        const c = filteredCouncil[i];
+        const s = filteredSelected[i];
+
+        rows += `<tr>
+          <td class="text-center"><strong>${toEasternDigits(i + 1)}</strong></td>`;
+
+        if (c) {
+          rows += `
+            <td class="cell-council"><strong>${escapeHTML(c.name)}</strong></td>
+            <td class="cell-council text-center">${escapeHTML(c.role)}</td>
+            <td class="cell-council text-center" dir="ltr">${escapeHTML(c.phone || '-')}</td>
+            <td class="cell-council text-center action-col">
+              <button class="btn btn-light btn-sm" onclick="editCouncil('${c.id}')">دەستکاری</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteCouncil('${c.id}')">سڕینەوە</button>
+            </td>`;
+        } else {
+          rows += `
+            <td class="cell-council empty-cell">-</td>
+            <td class="cell-council empty-cell">-</td>
+            <td class="cell-council empty-cell">-</td>
+            <td class="cell-council action-col empty-cell">-</td>`;
+        }
+
+        if (s) {
+          rows += `
+            <td class="cell-selected"><strong>${escapeHTML(s.name)}</strong></td>
+            <td class="cell-selected text-center"><span class="badge badge-type">${escapeHTML(s.type)}</span></td>
+            <td class="cell-selected text-center">${s.date ? toEasternDigits(s.date) : '-'}</td>
+            <td class="cell-selected text-center" dir="ltr">${escapeHTML(s.phone || '-')}</td>
+            <td class="cell-selected text-center">${sourceBadge(s.source)}</td>
+            <td class="cell-selected text-center action-col">
+              <button class="btn btn-light btn-sm" onclick="editSelected('${s.id}')">دەستکاری</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteSelected('${s.id}')">سڕینەوە</button>
+            </td>`;
+        } else {
+          rows += `
+            <td class="cell-selected empty-cell">-</td>
+            <td class="cell-selected empty-cell">-</td>
+            <td class="cell-selected empty-cell">-</td>
+            <td class="cell-selected empty-cell">-</td>
+            <td class="cell-selected empty-cell">-</td>
+            <td class="cell-selected action-col empty-cell">-</td>`;
+        }
+
+        rows += `<td class="print-only"></td></tr>`;
+      }
+
+      tbody.innerHTML = rows;
+
+      // Print header & signatures
+      const today = toEasternDigits(new Date().toISOString().slice(0, 10));
+      document.getElementById('printVillageTitle').textContent = `کۆنووسی فەرمی موختار و ئەنجومەنی ${v.name}`;
+      document.getElementById('printVillageMeta').textContent = `بەرواری چاپ: ${today} | ژمارەی ئەندامان: ${toEasternDigits(v.council.length)} | ژمارەی هەڵبژێردراوان: ${toEasternDigits(v.selected.length)}`;
+      document.getElementById('printSignatures').innerHTML = v.council.map(c => `
+        <div class="sig-box">
+          ${escapeHTML(c.role)}<br>${escapeHTML(c.name)}
+        </div>
+      `).join('');
+    }
+
+    function renderMasterFilter() {
+      const sel = document.getElementById('masterVillageFilter');
+      const current = sel.value;
+      sel.innerHTML = '<option value="all">هەموو گوندەکان</option>' +
+        state.villages.map(v => `<option value="${v.id}">${escapeHTML(v.name)}</option>`).join('');
+      if ([...sel.options].some(o => o.value === current)) sel.value = current;
+    }
+
+    function renderMasterTable() {
+      const q = document.getElementById('masterSearch').value.trim().toLowerCase();
+      const vFilter = document.getElementById('masterVillageFilter').value;
+      const tFilter = document.getElementById('masterTypeFilter').value;
+
+      const list = [];
+      state.villages.forEach(v => {
+        if (vFilter !== 'all' && v.id !== vFilter) return;
+        v.selected.forEach(p => {
+          if (tFilter !== 'all' && p.type !== tFilter) return;
+          const matchQ = !q ||
+            v.name.toLowerCase().includes(q) ||
+            p.name.toLowerCase().includes(q) ||
+            (p.type || '').toLowerCase().includes(q) ||
+            (p.phone || '').toLowerCase().includes(q) ||
+            (p.note || '').toLowerCase().includes(q);
+          if (matchQ) list.push({ villageName: v.name, ...p });
+        });
+      });
+
+      document.getElementById('masterCount').textContent = toEasternDigits(list.length);
+      document.getElementById('printMasterMeta').textContent = `بەرواری چاپ: ${toEasternDigits(new Date().toISOString().slice(0, 10))} | کۆی گشتی دیاریکراوان: ${toEasternDigits(list.length)}`;
+
+      const tbody = document.getElementById('masterTableBody');
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="8" class="empty-cell" style="padding:18px;">هیچ کەسێک نەدۆزرایەوە</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map((item, idx) => `
+        <tr>
+          <td class="text-center"><strong>${toEasternDigits(idx + 1)}</strong></td>
+          <td class="cell-council text-center"><strong>${escapeHTML(item.villageName)}</strong></td>
+          <td class="cell-selected"><strong>${escapeHTML(item.name)}</strong></td>
+          <td class="cell-selected text-center"><span class="badge badge-type">${escapeHTML(item.type)}</span></td>
+          <td class="cell-selected text-center">${item.date ? toEasternDigits(item.date) : '-'}</td>
+          <td class="cell-selected text-center" dir="ltr">${escapeHTML(item.phone || '-')}</td>
+          <td class="cell-selected text-center">${sourceBadge(item.source)}</td>
+          <td>${escapeHTML(item.note || '-')}</td>
+        </tr>
+      `).join('');
+    }
+
+    /* Modals */
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    function openVillageModal() {
+      document.getElementById('newVillageName').value = '';
+      openModal('villageModal');
+    }
+
+    function saveVillage() {
+      const name = document.getElementById('newVillageName').value.trim();
+      if (!name) return;
+      const id = 'v_' + Date.now();
+      state.villages.push({ id, name, council: [], selected: [] });
+      state.activeVillageId = id;
+      saveState();
+      closeModal('villageModal');
+      renderAll();
+    }
+
+    function renameActiveVillage() {
+      const v = getActiveVillage();
+      const name = prompt('ناوی نوێی گوند بنووسە:', v.name);
+      if (name && name.trim()) {
+        v.name = name.trim();
+        saveState();
+        renderAll();
+      }
+    }
+
+    function deleteActiveVillage() {
+      if (state.villages.length <= 1) {
+        alert('نابێت کۆتا گوند بسڕیتەوە.');
+        return;
+      }
+      const v = getActiveVillage();
+      if (!confirm(`دڵنیایت لە سڕینەوەی «${v.name}»؟`)) return;
+      state.villages = state.villages.filter(item => item.id !== v.id);
+      state.activeVillageId = state.villages[0].id;
+      saveState();
+      renderAll();
+    }
+
+    /* Council CRUD */
+    function openCouncilModal() {
+      document.getElementById('councilModalTitle').textContent = 'زیادکردنی موختار / ئەندامی ئەنجومەن';
+      document.getElementById('councilEditId').value = '';
+      document.getElementById('councilName').value = '';
+      document.getElementById('councilRole').value = 'ئەندامی ئەنجومەن';
+      document.getElementById('councilPhone').value = '';
+      openModal('councilModal');
+    }
+
+    function editCouncil(id) {
+      const v = getActiveVillage();
+      const c = v.council.find(x => x.id === id);
+      if (!c) return;
+      document.getElementById('councilModalTitle').textContent = 'دەستکاریکردنی ئەندام';
+      document.getElementById('councilEditId').value = c.id;
+      document.getElementById('councilName').value = c.name;
+      document.getElementById('councilRole').value = c.role;
+      document.getElementById('councilPhone').value = c.phone || '';
+      openModal('councilModal');
+    }
+
+    function saveCouncil() {
+      const v = getActiveVillage();
+      const id = document.getElementById('councilEditId').value;
+      const name = document.getElementById('councilName').value.trim();
+      const role = document.getElementById('councilRole').value;
+      const phone = document.getElementById('councilPhone').value.trim();
+      if (!name) return;
+
+      if (id) {
+        const idx = v.council.findIndex(x => x.id === id);
+        if (idx !== -1) v.council[idx] = { id, name, role, phone };
+      } else {
+        v.council.push({ id: 'c_' + Date.now(), name, role, phone });
+      }
+      saveState();
+      closeModal('councilModal');
+      renderAll();
+    }
+
+    function deleteCouncil(id) {
+      if (!confirm('دڵنیایت لە سڕینەوەی ئەم ئەندامە؟')) return;
+      const v = getActiveVillage();
+      v.council = v.council.filter(x => x.id !== id);
+      saveState();
+      renderAll();
+    }
+
+    /* Selected CRUD */
+    function openSelectedModal() {
+      document.getElementById('selectedModalTitle').textContent = 'زیادکردنی کەسی دیاریکراو';
+      document.getElementById('selectedEditId').value = '';
+      document.getElementById('selectedName').value = '';
+      document.getElementById('selectedType').value = 'دامەزراندن';
+      document.getElementById('selectedDate').value = new Date().toISOString().slice(0, 10);
+      document.getElementById('selectedPhone').value = '';
+      document.getElementById('selectedSource').value = 'council';
+      document.getElementById('selectedNote').value = '';
+      openModal('selectedModal');
+    }
+
+    function editSelected(id) {
+      const v = getActiveVillage();
+      const s = v.selected.find(x => x.id === id);
+      if (!s) return;
+      document.getElementById('selectedModalTitle').textContent = 'دەستکاریکردنی کەسی دیاریکراو';
+      document.getElementById('selectedEditId').value = s.id;
+      document.getElementById('selectedName').value = s.name;
+      document.getElementById('selectedType').value = s.type;
+      document.getElementById('selectedDate').value = s.date || '';
+      document.getElementById('selectedPhone').value = s.phone || '';
+      document.getElementById('selectedSource').value = s.source || 'council';
+      document.getElementById('selectedNote').value = s.note || '';
+      openModal('selectedModal');
+    }
+
+    function saveSelected() {
+      const v = getActiveVillage();
+      const id = document.getElementById('selectedEditId').value;
+      const name = document.getElementById('selectedName').value.trim();
+      const type = document.getElementById('selectedType').value;
+      const date = document.getElementById('selectedDate').value;
+      const phone = document.getElementById('selectedPhone').value.trim();
+      const source = document.getElementById('selectedSource').value;
+      const note = document.getElementById('selectedNote').value.trim();
+      if (!name) return;
+
+      if (id) {
+        const idx = v.selected.findIndex(x => x.id === id);
+        if (idx !== -1) v.selected[idx] = { id, name, type, date, phone, source, note };
+      } else {
+        v.selected.push({ id: 's_' + Date.now(), name, type, date, phone, source, note });
+      }
+      saveState();
+      closeModal('selectedModal');
+      renderAll();
+    }
+
+    function deleteSelected(id) {
+      if (!confirm('دڵنیایت لە سڕینەوەی ئەم کەسە؟')) return;
+      const v = getActiveVillage();
+      v.selected = v.selected.filter(x => x.id !== id);
+      saveState();
+      renderAll();
+    }
+
+    /* Printing */
+    function printVillage() {
+      document.body.classList.remove('print-master');
+      document.body.classList.add('print-village');
+      window.print();
+    }
+
+    function printMaster() {
+      document.body.classList.remove('print-village');
+      document.body.classList.add('print-master');
+      window.print();
+    }
+
+    /* Export / Import */
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `mukhtar_council_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+    }
+
+    function importJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (parsed.villages && Array.isArray(parsed.villages) && parsed.villages.length) {
+            state = parsed;
+            saveState();
+            renderAll();
+            alert('داتاکان بە سەرکەوتوویی هاوردە کران.');
+          } else {
+            alert('فایلەکە دروست نییە.');
+          }
+        } catch {
+          alert('هەڵە لە خوێندنەوەی فایلەکە.');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
